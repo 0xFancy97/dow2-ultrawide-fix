@@ -1,0 +1,46 @@
+# Builds and tests the DLL. Pushing a tag such as v1.0.0 also publishes a release.
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: python -m pip install ziglang==0.17.1
+      - run: .\build.cmd
+        env:
+          ZIG: python -m ziglang
+      - run: Compress-Archive -Path build\version.dll, README.md, LICENSE -DestinationPath dow2-ultrawide-fix.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dow2-ultrawide-fix
+          path: dow2-ultrawide-fix.zip
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dow2-ultrawide-fix
+      - run: gh release create "$GITHUB_REF_NAME" dow2-ultrawide-fix.zip --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
