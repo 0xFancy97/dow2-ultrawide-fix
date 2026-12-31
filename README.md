@@ -39,7 +39,7 @@ Each time the game starts, the fix writes `dow2-ultrawide.log` next to the DLL:
 | Log | Meaning |
 |---|---|
 | `Fix applied in memory.` | It is working. If the UI still looks wrong, check `horizontalmonitorcount` |
-| `DOW2.exe already contains the fix.` | You used the older [exe patcher](https://github.com/0xFancy97/dow2_ultrawide_patcher). Either one is enough |
+| `DOW2.exe already contains the fix.` | `DOW2.exe` itself was already patched with this fix, so there was nothing to do |
 | `This version of DOW2.exe is not supported.` | Your game version is different, so nothing was changed |
 | No log file | The DLL was not loaded. Check that it is in the same folder as `DOW2.exe` |
 
