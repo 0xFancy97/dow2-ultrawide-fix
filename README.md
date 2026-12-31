@@ -46,7 +46,7 @@ Each time the game starts, the fix writes `dow2-ultrawide.log` next to the DLL:
 ## Good to know
 
 - **Tested** at 2560x1080 in all three games on Steam. Other ultrawide sizes should work, but have not been tried in the real games.
-- **Single-player only.** Multiplayer is untested, and the fix changes the running game, so remove it before playing online.
+- **Multiplayer: use at your own risk.** The fix only changes where parts of the UI are drawn, but it does so by changing the running game, and it has not been tested online.
 - **Antivirus warnings are possible.** The DLL is not code-signed. The full source is here, and releases are built from it by GitHub Actions.
 - **Other mods that use `version.dll`** cannot be installed alongside this one.
 - **For a bigger HUD at 1080p,** raise `uiscale` in `configuration.lua` from 100 to 111. The game ignores anything higher at that resolution.

@@ -37,10 +37,11 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           name: dow2-ultrawide-fix
-      - run: gh release create "$GITHUB_REF_NAME" dow2-ultrawide-fix.zip --verify-tag --generate-notes
+      - run: gh release create "$GITHUB_REF_NAME" dow2-ultrawide-fix.zip --verify-tag --notes-file .github/release-notes.md --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
